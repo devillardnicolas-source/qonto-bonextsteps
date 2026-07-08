@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forest — Vos opérations dans 24 mois</title>
+<style>
+  :root{--cream:#F7F4EC;--ink:#1C2B1E;--green:#24422A;--lime:#D9E75C;--muted:#5C6B5E;--line:#D5D8CA;--card:#FFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Matter","Inter",-apple-system,"Segoe UI",sans-serif;padding:44px 36px;max-width:1240px;margin:0 auto}
+  .tag{display:inline-block;background:var(--lime);font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 12px;margin-bottom:14px}
+  h1{font-size:32px;line-height:1.12;margin-bottom:8px}
+  h2{font-size:19px;margin:36px 0 14px}
+  .sub{color:var(--muted);font-size:15px;margin-bottom:8px;max-width:920px}
+  .pains{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0 8px}
+  .pain{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .pain b{display:block;font-size:13px;margin-bottom:6px;color:var(--green)}
+  .pain p{font-size:12px;color:var(--muted);line-height:1.45}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;margin:14px 0 14px}
+  .b{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11.5px;font-weight:600}
+  .b-h{background:var(--green);color:#fff}
+  .b-bpo{background:#fff;border:1.5px solid var(--green);color:var(--green)}
+  .b-a{background:var(--lime);color:var(--ink)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th{background:var(--green);color:#fff;font-size:12px;letter-spacing:1px;text-align:left;padding:12px 14px}
+  td{border-top:1px solid var(--line);padding:12px 14px;font-size:12.5px;vertical-align:top;line-height:1.45}
+  td.fam{font-weight:700;font-size:13px;width:16%;background:#FBFAF5}
+  td .who{margin-bottom:5px}
+  td .how{color:var(--muted);font-size:11.5px}
+  tr.grow td{background:#F4F7E4}
+  tr.grow td.fam{background:#EEF3D6}
+  .how b{color:var(--ink)}
+  .mix{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card h3{font-size:14px;margin-bottom:8px;color:var(--green)}
+  .card p{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .card .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:11px;background:#fff}
+  .bp{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .bp span{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;font-size:12px}
+  .punch{margin-top:26px;background:var(--green);color:#fff;border-radius:10px;padding:18px 22px;font-size:15px;font-weight:600;line-height:1.5}
+  .punch em{color:var(--lime);font-style:normal}
+  .foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+  @media print{body{padding:16px}.pains{grid-template-columns:repeat(5,1fr)}}
+  @media (max-width:900px){.pains{grid-template-columns:1fr 1fr}.mix{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="tag">■ FOREST · OPÉRATIONS RÉGULÉES</div>
+  <h1>Vos opérations dans 24 mois : qui fera quoi, et comment le prouver</h1>
+  <p class="sub">L'automatisation des opérations s'accélère — workflows, décisions assistées, agents IA — et le métier d'ops évolue avec elle : moins de traitement de flux, plus de pilotage, d'exceptions et de preuve. La question n'est plus « faut-il automatiser ? » mais « <b>où mettre le seuil entre la machine et l'humain, qui le pilote, et comment on accompagne les équipes</b> ». Cette page projette chaque process d'un back-office financier régulé : ce qui s'automatise, comment, par qui — et ce qui restera toujours à un humain.</p>
+
+  <h2>Pourquoi maintenant : vos trois prochains mouvements produit s'achètent en workload ops</h2>
+  <div class="mix" style="margin-bottom:8px">
+    <div class="card"><h3>Crypto × fiat</h3><p>Mêmes clients sur SEPA et on-chain (MiCA est là). Deux stacks d'alertes, une seule investigation — le dossier qui relie le virement au wallet est celui qui attrape la vraie fraude. Aujourd'hui il se fabrique à la main.</p></div>
+    <div class="card"><h3>Remonter dans la chaîne de valeur</h3><p>CBS, white-label, embedded finance, acquisitions : chaque remontée vous transfère des obligations d'opérateur — ledger ops, réconciliation, coordination BPO — que personne n'a budgétées. La stratégie produit s'achète en ops.</p></div>
+    <div class="card"><h3>Distribuer plus de produits</h3><p>Lending, cartes, assurance, agentic : chaque lancement = 3-4 familles d'ops nouvelles (underwriting, servicing, recouvrement, guichet des agents). Votre équipe ops ne peut pas doubler à chaque lancement.</p></div>
+  </div>
+
+  <h2>Les douleurs qu'on entend chaque semaine</h2>
+  <div class="pains" style="grid-template-columns:repeat(3,1fr)">
+    <div class="pain"><b>Des procédures écrites, jamais exécutées</b><p>Les SOPs vivent en pages de texte dans un wiki. Sur le terrain, chacun applique sa version — et un prestataire ne lit pas ce qui demande de changer d'écran.</p></div>
+    <div class="pain"><b>Le métier attend la tech</b><p>Changer un process, ajouter un champ, créer un workflow : ticket dev, sprint, attente. Les équipes ops ne sont pas autonomes sur leurs propres opérations.</p></div>
+    <div class="pain"><b>L'enquête en alt-tab</b><p>Trois outils fournisseurs, une décision — qui ne vit nulle part. La connexion entre les signaux reste dans la tête de l'analyste, et part avec lui.</p></div>
+    <div class="pain"><b>L'archéologie d'audit</b><p>Trois semaines pour reconstituer « qui a décidé quoi, quand, pourquoi » à chaque demande du régulateur ou de la deuxième ligne.</p></div>
+    <div class="pain"><b>L'équipe qui scale avec le volume</b><p>Plus de clients = plus de dossiers = plus d'opérateurs à recruter et à former, sur des process qui changent chaque mois. L'ops croît linéairement, la marge non.</p></div>
+    <div class="pain"><b>L'automatisation qui s'arrête au pilote</b><p>RPA hier, agents IA aujourd'hui : brillant en démo, bloqué en production — faute de contrôles, de segmentation des accès et de preuve. La compliance a raison de bloquer.</p></div>
+  </div>
+
+  <h2>Process par process : la projection</h2>
+  <div class="legend">
+    <span class="b b-h">Humain (ops · compliance)</span>
+    <span class="b b-bpo">BPO</span>
+    <span class="b b-a">Agent IA</span>
+    <span>🔒 = restera toujours à un humain (responsabilité légale ou bilancielle)</span>
+  </div>
+
+  <table>
+    <tr><th style="width:16%">Process</th><th style="width:27%">Aujourd'hui</th><th style="width:27%">Dans 12 mois</th><th style="width:30%">Dans 24 mois</th></tr>
+    <tr>
+      <td class="fam">Onboarding KYC / KYB</td>
+      <td><div class="who"><span class="b b-h">Humain</span> <span class="b b-bpo">BPO</span> <span class="b b-a">Agent</span></div><div class="how">Les agents pré-traitent (docs, registres, screening), l'humain décide tout</div></td>
+      <td><div class="who"><span class="b b-a">Agent 70-80%</span> <span class="b b-h">Humain</span></div><div class="how"><b>L'agent propose, vous approuvez</b> — le standard est instruit par agent, l'humain garde la décision</div></td>
+      <td><div class="who"><span class="b b-a">Agent standard</span> <span class="b b-h">Humain 🔒</span></div><div class="how">🔒 refus, hits sanctions/PEP, zones grises, structures complexes. L'humain écrit la politique et contrôle par échantillon</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Screening sanctions</td>
+      <td><div class="who"><span class="b b-a">Agent</span> <span class="b b-h">Humain</span></div><div class="how">Déjà en prod sur le marché : -70% de traitement manuel des faux positifs</div></td>
+      <td><div class="who"><span class="b b-a">Agent</span></div><div class="how"><b>L'agent exécute, vous auditez</b> — auto-disposition, revue par échantillon</div></td>
+      <td><div class="who"><span class="b b-h">Humain 🔒 vrais hits</span></div><div class="how">L'humain ne voit plus que les vrais hits</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Triage d'alertes (AML)</td>
+      <td><div class="who"><span class="b b-h">Humain</span> <span class="b b-a">Agent</span></div><div class="how">Meilleures implémentations : 97% des faux positifs auto-traités</div></td>
+      <td><div class="who"><span class="b b-a">Agent</span> <span class="b b-h">Humain</span></div><div class="how">Clôture auto sous seuil, avec justification écrite et loggée</div></td>
+      <td><div class="who"><span class="b b-h">Humain 🔒 vrais positifs</span></div><div class="how">+ typologies nouvelles uniquement</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Investigation &amp; déclaration (SAR)</td>
+      <td><div class="who"><span class="b b-h">Humain</span></div><div class="how">Assemblage manuel multi-outils, narrative artisanale</div></td>
+      <td><div class="who"><span class="b b-a">Agent assemble</span> <span class="b b-h">MLRO décide</span></div><div class="how"><b>L'agent prépare, vous décidez</b> — dossier + brouillon de narrative</div></td>
+      <td><div class="who"><span class="b b-h">MLRO 🔒 à vie</span></div><div class="how">La décision de déclarer ne se délègue jamais — c'est une responsabilité pénale. Tout le reste autour, si</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Fraude &amp; chargebacks</td>
+      <td><div class="who"><span class="b b-h">Humain guidé</span></div><div class="how">Référence marché : 7 min → 1,7 min par dossier avec un workflow guidé</div></td>
+      <td><div class="who"><span class="b b-a">Agent instruit</span> <span class="b b-h">Humain au seuil</span></div><div class="how">Auto sous seuil de montant, humain au-dessus</div></td>
+      <td><div class="who"><span class="b b-a">Auto sous seuil</span> <span class="b b-h">Humain 🔒</span></div><div class="how">🔒 gros montants + récidives. Et tracer QUI a initié l'achat quand l'acheteur est un agent (PSD3)</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Crédit &amp; risque</td>
+      <td><div class="who"><span class="b b-h">Analyste</span> <span class="b b-a">Agent</span></div><div class="how">L'underwriting B2B standard est déjà largement automatisé sur le marché</div></td>
+      <td><div class="who"><span class="b b-a">Agent long tail</span> <span class="b b-h">Humain</span></div><div class="how">Le score reste dans votre modèle régulé — jamais dans le LLM. L'agent instruit et narre</div></td>
+      <td><div class="who"><span class="b b-h">Humain 🔒 politique</span></div><div class="how">🔒 la politique de crédit et les refus</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Payment ops &amp; réconciliation</td>
+      <td><div class="who"><span class="b b-h">Opérateur senior</span></div><div class="how">Recon et écritures manuelles</div></td>
+      <td><div class="who"><span class="b b-a">Agent recon</span> <span class="b b-h">Humain écritures</span></div><div class="how">L'agent rapproche et propose les corrections</div></td>
+      <td><div class="who"><span class="b b-a">Recon 100%</span> <span class="b b-h">Humain 🔒</span></div><div class="how">🔒 toute écriture qui touche le bilan = double validation humaine, pour toujours</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Opérations client (cartes, comptes)</td>
+      <td><div class="who"><span class="b b-h">Humain</span> <span class="b b-bpo">BPO</span></div><div class="how">Blocages, renvois, changements, clôtures — au ticket</div></td>
+      <td><div class="who"><span class="b b-a">Agent</span> <span class="b b-h">Humain sensible</span></div><div class="how">L'agent exécute sur demande client vérifiée</div></td>
+      <td><div class="who"><span class="b b-a">Quasi-tout agent</span> <span class="b b-h">Humain 🔒</span></div><div class="how">🔒 gels, saisies, décès, réquisitions — avec checklist réglementaire</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Support régulé &amp; demandes de documents</td>
+      <td><div class="who"><span class="b b-h">Support + compliance</span></div><div class="how">Manuel, via tickets, délais réglementaires suivis de tête</div></td>
+      <td><div class="who"><span class="b b-a">Agent rédige et route</span></div><div class="how">Relances et SLA automatiques, horloge réglementaire intégrée</div></td>
+      <td><div class="who"><span class="b b-a">Boucle entière</span> <span class="b b-h">Humain aux échéances</span></div><div class="how">Escalade automatique avant chaque délai légal</div></td>
+    </tr>
+    <tr>
+      <td class="fam">BPO &amp; contrôle qualité</td>
+      <td><div class="who"><span class="b b-bpo">BPO</span> <span class="b b-a">Agent QA</span></div><div class="how">Le contrôle qualité par agent (100% des interactions revues) existe déjà</div></td>
+      <td><div class="who"><span class="b b-bpo">BPO dans vos workflows</span></div><div class="how">Le prestataire travaille dans VOS process, sous VOS règles</div></td>
+      <td><div class="who"><span class="b b-bpo">BPO = acteur gouverné</span></div><div class="how">Mêmes bornes, même audit trail qu'un interne ou qu'un agent</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Recouvrement</td>
+      <td><div class="who"><span class="b b-h">Humain</span></div><div class="how">Relances scriptées ; les agents vocaux sont déjà à l'échelle aux US</div></td>
+      <td><div class="who"><span class="b b-a">Agent plans standard</span></div><div class="how">Négociation bornée par vos règles (FCA/ACPR)</div></td>
+      <td><div class="who"><span class="b b-h">Humain 🔒</span></div><div class="how">🔒 remises exceptionnelles + clients fragiles</div></td>
+    </tr>
+    <tr class="grow">
+      <td class="fam">Les agents de VOS clients (la famille qui croît)</td>
+      <td><div class="who"><span class="b b-a">Émergent</span></div><div class="how">Premiers agents acheteurs (Visa TAP, protocoles agent-to-business)</div></td>
+      <td><div class="who"><span class="b b-a">Agents entrants</span> <span class="b b-h">Humain</span></div><div class="how">Vos clients envoient leurs agents : demandes, litiges, paiements initiés par agent</div></td>
+      <td><div class="who"><span class="b b-h">Guichet gouverné</span></div><div class="how">Vérifier l'agent, tracer son mandat, router ses actions. En 2028, votre back-office traite plus d'actions d'agents qu'il n'en émet</div></td>
+    </tr>
+    <tr>
+      <td class="fam">Reporting réglementaire</td>
+      <td><div class="who"><span class="b b-h">Humain</span></div><div class="how">Artisanal — l'archéologie d'audit</div></td>
+      <td><div class="who"><span class="b b-a">Généré du log</span> <span class="b b-h">Humain valide</span></div><div class="how">Le rapport se génère depuis l'historique des décisions</div></td>
+      <td><div class="who"><span class="b b-a">Un clic</span></div><div class="how">« Montrez-moi tout ce que les agents ont fait en février » = un export</div></td>
+    </tr>
+  </table>
+
+  <h2>Comment on y va — les pratiques d'ops bancaires, encodées pour l'ère des agents</h2>
+  <p class="sub">Rien de tout cela n'exige d'inventer de nouvelles règles : maker-checker, 4-eyes, trois lignes de défense, échantillonnage QA, SOPs versionnées existent depuis des décennies. Ce qui change, c'est qu'elles deviennent du <b>code exécutable</b>, appliqué de la même façon aux humains, aux BPO et aux agents.</p>
+  <div class="mix">
+    <div class="card">
+      <h3>Trois régimes de contrôle, pas un</h3>
+      <p><b>Propose → vous approuvez</b> (décisions engageantes : onboarding, crédit) · <b>Exécute → vous auditez</b> (volume à faible risque : faux positifs, recon) · <b>Prépare → vous décidez</b> (dossiers à responsabilité : SAR, litiges). Chaque process, chaque seuil, a son régime — et le seuil est versionné, testé sur vos dossiers historiques avant d'être déplacé.</p>
+    </div>
+    <div class="card">
+      <h3>Deux contextes servis aux agents</h3>
+      <p>Un agent ne vaut que par ce qu'il sait. <b>Contexte de connaissance</b> : vos politiques, procédures et documentation — là où ils vivent (Dust, Notion, Slite, Drive), connectés via MCP. <b>Contexte opérationnel</b> : vos données de production, vos SOPs exécutables, vos seuils, l'historique de vos décisions — servis par Forest, scopés par les permissions de chaque agent.</p>
+      <div class="chips"><span class="chip">Dust</span><span class="chip">Claude / MCP</span><span class="chip">Notion · Slite</span><span class="chip">n8n</span><span class="chip">vos agents maison</span></div>
+    </div>
+    <div class="card">
+      <h3>Des permissions à la hauteur des agents</h3>
+      <p>Par acteur (humain, BPO, agent interne, externe, entrant) · par outil et par champ de donnée · par seuil de montant <b>et de vélocité</b> (un agent fait 10 000 actions/heure) · par mandat temporaire · par version de modèle. Et la clé : <b>derrière le MCP, l'agent ne parle jamais à votre base — il parle à la vue segmentée de l'utilisateur pour lequel il agit</b>. Toutes vos sources (bases, CBS, ticketing, paiement) sous une seule politique de segmentation — pas un service account sur-privilégié par outil. Le tout piloté depuis une <b>inbox unifiée</b> où les trois types d'acteurs travaillent les mêmes files.</p>
+    </div>
+  </div>
+
+  <div class="bp">
+    <span>✓ Maker-checker &amp; 4-eyes natifs</span>
+    <span>✓ Trois lignes de défense outillées</span>
+    <span>✓ Simulation sur dossiers historiques avant toute délégation</span>
+    <span>✓ Audit trail au niveau du champ, exportable (SIEM, régulateur)</span>
+    <span>✓ Vos données ne quittent jamais votre infrastructure</span>
+    <span>✓ Coût par décision, par acteur — le P&amp;L de vos opérations</span>
+  </div>
+
+  <div class="punch">Le modèle raisonne · l'agent propose · le signal informe · <em>Forest décide-et-prouve</em> · la donnée ne bouge pas.<br>Votre équipe ne traite plus le flux : elle pilote le seuil, travaille les exceptions, et répond au régulateur en un export. <em>C'est le métier d'AI Operations — et il commence maintenant.</em></div>
+
+  <div class="foot"><span>Forest · forest.app · Juillet 2026 — chiffres : implémentations réelles en production (références sur demande)</span><span>KYC · AML · Fraude · Paiements · Support</span></div>
+</body>
+</html>
